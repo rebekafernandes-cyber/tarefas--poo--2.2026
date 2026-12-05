@@ -1,9 +1,10 @@
 from models.categoria import Categoria
+from pathlib import Path
 import json
 
 class CategoriaDAO:
     def __init__(self):
-        self.__arquivo = "categorias.json"
+        self.__arquivo = Path(__file__).resolve().parent.parent /"categorias.json"
         self.__objetos = []
         self.__abrir()
     def inserir(self, obj):

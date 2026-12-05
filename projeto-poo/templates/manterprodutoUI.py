@@ -20,15 +20,15 @@ class ManterProdutoUI:
             inserir = st.form_submit_button("Inserir")
         if inserir:
             if descricao.strip():
-                try:
-                    Service.produto_inserir(
-                        descricao, preco, int(estoque), categoria.get_id()
-                         )
-                    st.success("Produto inserido com sucesso.")
-                    st.rerun()
-
-                except ValueError as erro:
-                    st.error(str(erro))
+                if inserir:
+                    try:
+                        Service.produto_inserir(
+                            descricao, preco, int(estoque), categoria.get_id()
+                            )
+                        st.success("Produto inserido com sucesso.")
+                        st.rerun()
+                    except ValueError as erro:
+                        st.error(str(erro))
         else:
             st.error("Informe a descrição.")
         produtos = Service.produto_listar()

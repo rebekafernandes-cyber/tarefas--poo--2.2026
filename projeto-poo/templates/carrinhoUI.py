@@ -22,7 +22,6 @@ class CarrinhoUI:
             st.session_state["carrinho"] = []
             st.rerun()
         if st.button("Comprar carrinho"):
-            if st.button("Comprar carrinho"):
                 try:
                     Service.pedido_comprar(st.session_state["usuario_id"],
                         st.session_state["usuario_nome"], carrinho)

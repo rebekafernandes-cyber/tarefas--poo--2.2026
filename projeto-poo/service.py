@@ -5,6 +5,7 @@ from models.categoriaDAO import CategoriaDAO
 from models.produto import Produto
 from models.produtoDAO import ProdutoDAO
 from datetime import datetime
+from pathlib import Path
 import json 
 
 class Service:
@@ -17,9 +18,6 @@ class Service:
         for c in Service.cliente_listar():
             if c.get_email().lower() == email.lower():
                 raise ValueError("E-mail já cadastrado")
-            if any(c.get_email().casefold() == email.strip().casefold() for c in dao.listar()):
-                raise ValueError("Já existe uma conta com esse e-mail.")
-
         c = Cliente(id, nome, email, fone, senha)
         ClienteDAO().inserir(c)
     @staticmethod
@@ -122,7 +120,11 @@ class Service:
     @staticmethod
     def pedido_listar():
         try:
-            arquivo = open("pedidos.json", mode="r", encoding="utf-8")
+            arquivo = open(
+                Path(__file__).resolve().parent / "pedidos.json",
+                mode="r",
+                encoding="utf-8"
+                )
             pedidos = json.load(arquivo)
             arquivo.close()
             return pedidos
@@ -170,7 +172,11 @@ class Service:
             "total": total
         }
         pedidos.append(pedido)
-        arquivo = open("pedidos.json", mode="w", encoding="utf-8")
+        arquivo = open(
+            Path(__file__).resolve().parent / "pedidos.json",
+            mode="w",
+            encoding="utf-8"
+            )
         json.dump(pedidos, arquivo, indent=2, ensure_ascii=False)
         arquivo.close()
         return pedido

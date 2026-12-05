@@ -53,11 +53,11 @@ class ManterClienteUI:
         if len(clientes) == 0: st.write("Nenhum cliente cadastrado")
         else: op = st.selectbox("Exclusão de Clientes", clientes)
         if st.button("Excluir cliente"):
-            if Service.cliente_listar_id(id_cliente).get_email() == "admin":
+            if Service.cliente_listar_id(id.cliente).get_email() == "admin":
                 st.error("O administrador não pode ser excluído.")
             else:
                 try:
-                    Service.cliente_excluir(id_cliente)
+                    Service.cliente_excluir(id.cliente)
                     st.success("Cliente excluído.")
                     st.rerun()
                 except ValueError as erro:

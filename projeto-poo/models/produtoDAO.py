@@ -1,9 +1,10 @@
 from models.produto import Produto
+from pathlib import Path
 import json
 
 class ProdutoDAO:
     def __init__(self):
-        self.__arquivo = "produtos.json"
+        self.__arquivo = Path(__file__).resolve().parent.parent /"produtos.json"
         self.__objetos = []
         self.__abrir()
     def inserir(self, obj):

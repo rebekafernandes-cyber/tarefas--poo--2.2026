@@ -1,9 +1,10 @@
 from models.cliente import Cliente
+from pathlib import Path
 import json
 
 class ClienteDAO:
     def __init__(self):
-        self.__arquivo = "clientes.json"
+        self.__arquivo = Path(__file__).resolve().parent.parent / "clientes.json"
         self.__objetos = []
         self.__abrir()
     def inserir(self, obj):

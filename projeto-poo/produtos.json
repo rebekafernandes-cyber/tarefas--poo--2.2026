@@ -1,16 +1,9 @@
 [
   {
-    "id": 3,
-    "descricao": "feijão",
-    "preco": 20.402,
-    "estoque": 6,
-    "idCategoria": 1
-  },
-  {
     "id": 1,
-    "descricao": "arroz",
-    "preco": 10.404,
-    "estoque": 9,
+    "descricao": "refrigerante",
+    "preco": 11.0,
+    "estoque": 10,
     "idCategoria": 1
   }
 ]

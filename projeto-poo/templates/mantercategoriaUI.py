@@ -2,11 +2,6 @@ import streamlit as st
 import pandas as pd
 import time
 from service import Service
-
-import streamlit as st
-import pandas as pd
-from service import Service
-
 class ManterCategoriaUI:
     @staticmethod
     def main():
@@ -20,9 +15,6 @@ class ManterCategoriaUI:
             except ValueError as erro: st.error(str(erro))
             if descricao.strip() == "":
                 st.error("Informe a descrição.")
-            else:
-                Service.categoria_inserir(descricao)
-                st.success("Categoria inserida com sucesso.")
                 st.rerun()
         categorias = Service.categoria_listar()
         if categorias:

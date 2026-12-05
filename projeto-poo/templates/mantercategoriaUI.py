@@ -13,6 +13,11 @@ class ManterCategoriaUI:
         st.header("Cadastro de Categorias")
         descricao = st.text_input("Informe a descrição da categoria")
         if st.button("Inserir categoria"):
+            try:
+                Service.categoria_inserir(descricao)
+                st.success("Categoria inserida com sucesso.")
+                st.rerun()
+            except ValueError as erro: st.error(str(erro))
             if descricao.strip() == "":
                 st.error("Informe a descrição.")
             else:
@@ -30,14 +35,14 @@ class ManterCategoriaUI:
             nova = st.text_input("Nova descrição", value=categoria.descricao)
             col1, col2 = st.columns(2)
             if col1.button("Atualizar categoria"):
-                if nova.strip():
+                try:
                     Service.categoria_atualizar(op, nova)
                     st.success("Categoria atualizada.")
                     st.rerun()
+                except ValueError as erro: st.error(str(erro))
             if col2.button("Excluir categoria"):
-                if any(p.idCategoria == op for p in Service.produto_listar()):
-                    st.error("Não é possível excluir: existem produtos nessa categoria.")
-                else:
+                try:
                     Service.categoria_excluir(op)
                     st.success("Categoria excluída.")
                     st.rerun()
+                except ValueError as erro: st.error(str(erro))

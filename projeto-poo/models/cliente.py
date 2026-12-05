@@ -5,6 +5,11 @@ class Cliente:
         self.email = email
         self.fone = fone
         self.senha = senha
+    def __init__(self, id, nome, email, fone, senha=""):
+        if not str(nome).strip(): raise ValueError("O nome do cliente não pode ficar vazio.")
+        if not str(email).strip(): raise ValueError("O e-mail do cliente não pode ficar vazio.")
+        if not str(senha).strip(): raise ValueError("A senha do cliente não pode ficar vazia.")
+        self.id, self.nome, self.email, self.fone, self.senha = id, nome.strip(), email.strip(), fone, senha
     def __str__(self):
         return f"{self.id} - {self.nome} - {self.email} - {self.fone} - {self.senha}"
     def set_id(self, id):

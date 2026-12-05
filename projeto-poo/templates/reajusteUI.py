@@ -8,6 +8,8 @@ class ReajustePrecoUI:
         percentual = st.number_input("Percentual (positivo aumenta, negativo reduz)",
                                      value=0.0, step=1.0)
         if st.button("Aplicar reajuste"):
-            Service.produto_reajustar(percentual)
-            st.success("Preços atualizados.")
-            st.rerun()
+            try:
+                Service.produto_reajustar(percentual)
+                st.success("Preços atualizados.")
+                st.rerun()
+            except ValueError as erro: st.error(str(erro))

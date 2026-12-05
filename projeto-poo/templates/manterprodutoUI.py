@@ -20,11 +20,17 @@ class ManterProdutoUI:
             inserir = st.form_submit_button("Inserir")
         if inserir:
             if descricao.strip():
-                Service.produto_inserir(descricao, preco, int(estoque), categoria.get_id())
-                st.success("Produto inserido com sucesso.")
-                st.rerun()
-            else:
-                st.error("Informe a descrição.")
+                try:
+                    Service.produto_inserir(
+                        descricao, preco, int(estoque), categoria.get_id()
+                         )
+                    st.success("Produto inserido com sucesso.")
+                    st.rerun()
+
+                except ValueError as erro:
+                    st.error(str(erro))
+        else:
+            st.error("Informe a descrição.")
         produtos = Service.produto_listar()
         if produtos:
             st.subheader("Produtos cadastrados")
@@ -42,10 +48,14 @@ class ManterProdutoUI:
                          format_func=lambda c: c.descricao)
             c1,c2 = st.columns(2)
             if c1.button("Atualizar produto"):
-                Service.produto_atualizar(op,nova_desc,novo_preco,int(novo_estoque),nova_cat.get_id())
-                st.success("Produto atualizado.")
-                st.rerun()
+                try:
+                    Service.produto_atualizar(op,nova_desc,novo_preco,int(novo_estoque),nova_cat.get_id())
+                    st.success("Produto atualizado.")
+                    st.rerun()
+                except ValueError as erro: st.error(str(erro))
             if c2.button("Excluir produto"):
-                Service.produto_excluir(op)
-                st.success("Produto excluído.")
-                st.rerun()
+                try:
+                    Service.produto_excluir(op)
+                    st.success("Produto excluído.")
+                    st.rerun()
+                except ValueError as erro: st.error(str(erro))

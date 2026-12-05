@@ -14,6 +14,12 @@ class Service:
         id = 1
         for obj in lista:
             if obj.get_id() >= id: id = obj.get_id() + 1
+        for c in Service.cliente_listar():
+            if c.get_email().lower() == email.lower():
+                raise ValueError("E-mail já cadastrado")
+            if any(c.get_email().casefold() == email.strip().casefold() for c in dao.listar()):
+                raise ValueError("Já existe uma conta com esse e-mail.")
+
         c = Cliente(id, nome, email, fone, senha)
         ClienteDAO().inserir(c)
     @staticmethod
@@ -24,16 +30,24 @@ class Service:
         return ClienteDAO().listar_id(id)
     @staticmethod
     def cliente_atualizar(id, nome, email, fone, senha):
+        for c in Service.cliente_listar():
+            if c.get_id() != id and c.get_email().lower() == email.lower():
+                raise ValueError("E-mail já cadastrado")
         c = Cliente(id, nome, email, fone, senha)
         ClienteDAO().atualizar(c)
     @staticmethod
     def cliente_excluir(id):
+        for p in Service.pedido_listar():
+           if p["cliente_id"] == id:
+            raise ValueError("Cliente possui vendas cadastradas")
         ClienteDAO().excluir(id)
-
     @staticmethod
     def categoria_inserir(descricao):
         lista = CategoriaDAO().listar()
         id = 1
+        for c in Service.categoria_listar():
+            if c.descricao.lower() == descricao.lower():
+                raise ValueError("Categoria já cadastrada")
         for obj in lista:
             if obj.get_id() >= id: id = obj.get_id() + 1
         c = Categoria(id, descricao)
@@ -50,10 +64,15 @@ class Service:
         CategoriaDAO().atualizar(c)
     @staticmethod
     def categoria_excluir(id):
+        for p in Service.produto_listar():
+            if p.idCategoria == id:
+                raise ValueError("Categoria possui produtos cadastrados")
         CategoriaDAO().excluir(id)
-
     @staticmethod
     def produto_inserir(descricao, preco, estoque, idCategoria):
+        for p in Service.produto_listar():
+            if p.descricao.lower() == descricao.lower():
+                raise ValueError("Produto já cadastrado")
         lista = ProdutoDAO().listar()
         id = 1
         for obj in lista:
@@ -72,12 +91,21 @@ class Service:
         ProdutoDAO().atualizar(p)
     @staticmethod
     def produto_excluir(id):
+        for p in Service.pedido_listar():
+            for item in p["itens"]:
+                if item["produto_id"] == id:
+                    raise ValueError("Produto já foi vendido")
         ProdutoDAO().excluir(id)
     @staticmethod
     def produto_reajustar(percentual):
         dao = ProdutoDAO()
         for p in dao.listar():
+            if percentual == 0:
+                raise ValueError("O percentual não pode ser zero")
+        for p in dao.listar():
             preco = p.preco * (1 + percentual / 100)
+            if preco < 0:
+                raise ValueError("O preço não pode ser negativo")
             p.set_preco(preco)
             dao.atualizar(p)
     @staticmethod

@@ -13,4 +13,9 @@ class AbrirContaUI:
             Service.cliente_inserir(nome, email, fone, senha)
             st.success("Conta criada com sucesso")
             time.sleep(2)
+        try:
+                 Service.cliente_inserir(nome, email, fone, senha)
+                 st.success("Conta criada com sucesso")
+        except ValueError as erro:
+            st.error(str(erro))
             st.rerun()

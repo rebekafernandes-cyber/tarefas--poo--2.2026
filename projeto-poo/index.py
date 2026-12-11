@@ -1,6 +1,7 @@
 from templates.manterclienteUI import ManterClienteUI
 from templates.mantercategoriaUI import ManterCategoriaUI
 from templates.manterprodutoUI import ManterProdutoUI
+from templates.manterentregadoresUI import ManterEntregadoresUI
 from templates.abrircontaUI import AbrirContaUI
 from templates.loginUI import LoginUI
 from templates.perfilclienteUI import PerfilClienteUI

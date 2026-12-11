@@ -15,8 +15,9 @@
       }
     ],
     "total": 44.0,
-    "status": "Pedido realizado",
-    "entregador_id": null,
-    "entregador_nome": null
+    "status": "Pedido entregue",
+    "entregador_id": 4,
+    "entregador_nome": "li",
+    "entregue_em": "11/12/2026 05:59"
   }
 ]

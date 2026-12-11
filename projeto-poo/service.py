@@ -72,6 +72,14 @@ class Service:
 
         ClienteDAO().excluir(id)
     @staticmethod
+    def cliente_autenticar(email, senha,cliente):
+       return {
+    "id": cliente.get_id(),
+    "nome": cliente.get_nome(),
+    "tipo": cliente.get_tipo(),
+    "email": cliente.get_email()
+}
+    @staticmethod
     def entregador_inserir(nome, email, fone, senha):
         if any(
             c.get_email().lower() == email.strip().lower()
@@ -111,6 +119,39 @@ class Service:
             raise ValueError('Categoria já cadastrada.')
 
         CategoriaDAO().inserir(Categoria(0, descricao))
+    @staticmethod
+    def minhas_entregas(entregador_id):
+        pedidos = Service.pedido_listar()
+        return [
+            p for p in pedidos
+            if p.get('entregador_id') == int(entregador_id)
+        ]
+
+
+    @staticmethod
+    def confirmar_entrega(pedido_id, entregador_id):
+        pedidos = Service.pedido_listar()
+        for p in pedidos:
+            if (
+            p['id'] == int(pedido_id)
+            and p.get('entregador_id') == int(entregador_id)
+        ):
+                if p.get('status') != 'Pedido enviado':
+                    raise ValueError(
+                    'Este pedido não está aguardando entrega.'
+                )
+
+            p['status'] = 'Pedido entregue'
+            p['entregue_em'] = datetime.now().strftime(
+                '%d/%m/%Y %H:%M'
+            )
+
+            _gravar('pedidos.json', pedidos)
+            return
+
+        raise ValueError(
+            'Entrega não encontrada para este entregador.'
+        )
 
     @staticmethod
     def categoria_listar():
@@ -291,6 +332,37 @@ class Service:
     def listar_vendas():
         return Service.pedido_listar()
     @staticmethod
+    def entregador_inserir(nome, email, fone, senha):
+        return Service.cliente_inserir(
+            nome, email, fone, senha, tipo='entregador'
+        )
+
+    @staticmethod
+    def entregador_listar():
+        return [
+            c for c in Service.cliente_listar()
+            if c.get_tipo() == 'entregador'
+        ]
+
+    @staticmethod
+    def entregador_atualizar(id, nome, email, fone, senha):
+        entregador = Service.cliente_listar_id(id)
+
+        if not entregador or entregador.get_tipo() != 'entregador':
+            raise ValueError('Entregador não encontrado.')
+
+        Service.cliente_atualizar(id, nome, email, fone, senha)
+
+    @staticmethod
+    def entregador_excluir(id):
+        entregador = Service.cliente_listar_id(id)
+
+        if not entregador or entregador.get_tipo() != 'entregador':
+            raise ValueError('Entregador não encontrado.')
+
+        Service.cliente_excluir(id)
+
+    @staticmethod
     def pedido_atribuir_entregador(pedido_id, entregador_id):
         pedidos = Service.pedido_listar()
         entregador = Service.cliente_listar_id(entregador_id)
@@ -300,42 +372,50 @@ class Service:
 
         for p in pedidos:
             if p['id'] == int(pedido_id):
+
+                if p.get('status') != 'Pedido realizado':
+                    raise ValueError('Este pedido já foi distribuído.')
+
                 p['entregador_id'] = entregador.get_id()
                 p['entregador_nome'] = entregador.get_nome()
-
-                if p.get('status') == 'Pedido realizado':
-                    p['status'] = 'Enviado'
+                p['status'] = 'Pedido enviado'
 
                 _gravar('pedidos.json', pedidos)
                 return
 
         raise ValueError('Pedido não encontrado.')
-
+   
     @staticmethod
     def minhas_entregas(entregador_id):
         return [
             p for p in Service.pedido_listar()
             if p.get('entregador_id') == int(entregador_id)
         ]
-
     @staticmethod
     def confirmar_entrega(pedido_id, entregador_id):
         pedidos = Service.pedido_listar()
-
         for p in pedidos:
             if (
-                p['id'] == int(pedido_id)
-                and p.get('entregador_id') == int(entregador_id)
-            ):
-                p['status'] = 'Entregue'
-                p['entregue_em'] = datetime.now().strftime(
-                    '%d/%m/%Y %H:%M'
+            p['id'] == int(pedido_id)
+            and p.get('entregador_id') == int(entregador_id)
+        ):
+                if p.get('status') not in ['Pedido enviado', 'Enviado']:
+                    raise ValueError(
+                    'Este pedido não está aguardando entrega.'
                 )
 
-                _gravar('pedidos.json', pedidos)
-                return
+            p['status'] = 'Pedido entregue'
+            p['entregue_em'] = datetime.now().strftime(
+                '%d/%m/%Y %H:%M'
+            )
 
-        raise ValueError('Entrega não encontrada para este entregador.')
+            _gravar('pedidos.json', pedidos)
+            return
+
+        raise ValueError(
+            'Entrega não encontrada para este entregador.'
+        )
+
     @staticmethod
     def salvar_sugestao(cliente_nome, texto):
         texto = texto.strip()

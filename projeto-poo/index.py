@@ -12,33 +12,50 @@ from templates.reajusteUI import ReajustePrecoUI
 from templates.entregadoresUI import EntregadoresUI
 from templates.minhasentregasUI import MinhasEntregasUI
 from templates.minhassugestõesUI import SugestoesUI
+from templates.distribuirentregas import DistribuirEntregaUI
 import streamlit as st
 from service import Service
 
 class IndexUI:
     @staticmethod
     def menu_admin():
-        op = st.sidebar.selectbox("Menu", [
-        "Clientes",
-        "Categorias",
-        "Produtos",
-        "Reajustar preços",
-        "Listar vendas",
-        "Sugestões"
-    ])
+        op = st.sidebar.selectbox(
+            "Menu",
+            [
+                "Clientes",
+                "Categorias",
+                "Produtos",
+                "Manter entregadores",
+                "Distribuir entregas",
+                "Reajustar preços",
+                "Listar vendas",
+                "Sugestões"
+            ]
+        )
+
         if op == "Clientes":
             ManterClienteUI.main()
+
         elif op == "Categorias":
             ManterCategoriaUI.main()
+
         elif op == "Produtos":
             ManterProdutoUI.main()
+
+        elif op == "Manter entregadores":
+            EntregadoresUI.main()
+
+        elif op == "Distribuir entregas":
+            DistribuirEntregaUI.main()
+
         elif op == "Reajustar preços":
             ReajustePrecoUI.main()
+
         elif op == "Listar vendas":
             ListarVendasUI.main()
+
         elif op == "Sugestões":
             SugestoesUI.main()
-
     @staticmethod
     def menu_visitante():
         op = st.sidebar.selectbox(
@@ -73,22 +90,23 @@ class IndexUI:
         }
 
         paginas[op].main()
+   
     @staticmethod
     def menu_entregador():
         op = st.sidebar.selectbox(
-            'Menu',
-            [
-                'Minhas entregas',
-                'Meus dados'
-            ]
-        )
+        "Menu do Entregador",
+        [
+            "Minhas entregas",
+            "Meus dados"
+        ]
+    )
 
-        paginas = {
-            'Minhas entregas': MinhasEntregasUI,
-            'Meus dados': PerfilClienteUI
-        }
+        if op == "Minhas entregas":
+            MinhasEntregasUI.main()
 
-        paginas[op].main()
+        elif op == "Meus dados":
+            PerfilClienteUI.main()
+
     @staticmethod
     def sair_do_sistema():
         if st.sidebar.button('Sair'):
@@ -126,7 +144,7 @@ class IndexUI:
 
             tipo = st.session_state.get(
                 'usuario_tipo',
-                'cliente'
+                'usuario'
             )
 
             if st.session_state['usuario_nome'] == 'admin':

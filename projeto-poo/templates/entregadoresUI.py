@@ -1,74 +1,129 @@
 import streamlit as st
 from service import Service
 
+
 class EntregadoresUI:
 
     @staticmethod
     def main():
-        st.header('Cadastro de entregadores')
+        st.header("Manter cadastro de entregadores")
 
-        with st.form('novo_entregador'):
-            nome = st.text_input('Nome')
-            email = st.text_input('E-mail')
-            fone = st.text_input('Telefone')
-            senha = st.text_input('Senha', type='password')
+        aba1, aba2, aba3 = st.tabs([
+            "Listar",
+            "Cadastrar",
+            "Atualizar / Excluir"
+        ])
 
-            salvar = st.form_submit_button('Cadastrar entregador')
+        with aba1:
+            EntregadoresUI.listar()
 
-        if salvar:
+        with aba2:
+            EntregadoresUI.inserir()
+
+        with aba3:
+            EntregadoresUI.gerenciar()
+
+    @staticmethod
+    def listar():
+        entregadores = Service.entregador_listar()
+
+        if not entregadores:
+            st.info("Nenhum entregador cadastrado.")
+            return
+
+        for e in entregadores:
+            with st.container(border=True):
+                st.write(f"**Nome:** {e.get_nome()}")
+                st.write(f"**E-mail:** {e.get_email()}")
+                st.write(f"**Telefone:** {e.get_fone()}")
+
+    @staticmethod
+    def inserir():
+        nome = st.text_input("Nome", key="ent_nome")
+        email = st.text_input("E-mail", key="ent_email")
+        fone = st.text_input("Telefone", key="ent_fone")
+        senha = st.text_input(
+            "Senha",
+            type="password",
+            key="ent_senha"
+        )
+
+        if st.button("Cadastrar entregador"):
             try:
                 Service.entregador_inserir(
                     nome, email, fone, senha
                 )
-
-                st.success('Entregador cadastrado.')
+                st.success("Entregador cadastrado com sucesso!")
                 st.rerun()
 
-            except ValueError as e:
-                st.error(str(e))
+            except ValueError as erro:
+                st.error(str(erro))
 
-        lista = Service.entregador_listar()
+    @staticmethod
+    def gerenciar():
+        entregadores = Service.entregador_listar()
 
-        if lista:
-            e = st.selectbox(
-                'Entregador para editar ou excluir',
-                lista,
-                format_func=lambda x: (
-                    f'{x.get_nome()} — {x.get_email()}'
-                )
-            )
+        if not entregadores:
+            st.info("Nenhum entregador cadastrado.")
+            return
 
-            n = st.text_input('Nome', e.get_nome())
-            em = st.text_input('E-mail', e.get_email())
-            f = st.text_input('Telefone', e.get_fone())
-            s = st.text_input(
-                'Senha',
-                e.get_senha(),
-                type='password'
-            )
+        selecionado = st.selectbox(
+            "Selecione o entregador",
+            entregadores,
+            format_func=lambda e: (
+                f"{e.get_nome()} - {e.get_email()}"
+            ),
+            key="ent_selecionado"
+        )
 
-            c1, c2 = st.columns(2)
+        nome = st.text_input(
+            "Nome",
+            value=selecionado.get_nome(),
+            key="ent_nome_atualizar"
+        )
+        email = st.text_input(
+            "E-mail",
+            value=selecionado.get_email(),
+            key="ent_email_atualizar"
+        )
+        fone = st.text_input(
+            "Telefone",
+            value=selecionado.get_fone(),
+            key="ent_fone_atualizar"
+        )
+        senha = st.text_input(
+            "Senha",
+            value=selecionado.get_senha(),
+            type="password",
+            key="ent_senha_atualizar"
+        )
 
-            if c1.button('Atualizar cadastro'):
+        col1, col2 = st.columns(2)
+
+        with col1:
+            if st.button("Atualizar entregador"):
                 try:
                     Service.entregador_atualizar(
-                        e.get_id(), n, em, f, s
+                        selecionado.get_id(),
+                        nome,
+                        email,
+                        fone,
+                        senha
                     )
-
-                    st.success('Cadastro atualizado.')
+                    st.success("Cadastro atualizado!")
                     st.rerun()
 
-                except ValueError as x:
-                    st.error(str(x))
+                except ValueError as erro:
+                    st.error(str(erro))
 
-            if c2.button('Excluir entregador'):
+        with col2:
+            if st.button("Excluir entregador"):
                 try:
-                    Service.entregador_excluir(e.get_id())
-                    st.success('Entregador excluído.')
+                    Service.entregador_excluir(
+                        selecionado.get_id()
+                    )
+                    st.success("Entregador excluído!")
                     st.rerun()
 
-                except ValueError as x:
-                    st.error(str(x))
-
-        else:
-            st.info('Nenhum entregador cadastrado.')
+                except ValueError as erro:
+                    st.error(str(erro))

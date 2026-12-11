@@ -30,5 +30,13 @@
     "fone": "11111111111",
     "senha": "2345",
     "tipo": "entregador"
+  },
+  {
+    "id": 5,
+    "nome": "hello wolrd",
+    "email": "lidffbfnvffe.com",
+    "fone": "222222222",
+    "senha": "123",
+    "tipo": "entregador"
   }
 ]

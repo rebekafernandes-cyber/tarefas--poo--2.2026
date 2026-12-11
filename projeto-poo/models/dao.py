@@ -3,37 +3,10 @@ import json
 
 class DAO:
     def __init__(self, arquivo, classe):
-        self.__arquivo = arquivo
+        self.__arquivo = Path(__file__).resolve().parent.parent / "arquivosJSON" / arquivo
         self.__classe = classe
         self._objetos = []
-    def inserir(self, obj):
-        self.__abrir()
-        id = 0
-        if len(self._objetos) != 0:
-            id = max(self._objetos, key = lambda x : x.get_id()).get_id()
-        obj.set_id(id + 1)    
-        self._objetos.append(obj)
-        self.__salvar()
-    def listar(self):
-        self.__abrir()
-        return self._objetos
-    def listar_id(self, id):
-        self.__abrir()
-        for obj in self._objetos:
-            if obj.get_id() == id: return obj
-        return None
-    def atualizar(self, obj):
-        aux = self.listar_id(obj.get_id())
-        if aux != None:
-            self._objetos.remove(aux)
-            self._objetos.append(obj)
-            self.__salvar()
-    def excluir(self, id):
-        aux = self.listar_id(id)
-        if aux != None:
-            self._objetos.remove(aux)
-            self.__salvar()
-    
+
     def __abrir(self):
         self._objetos = []
         arquivo = open(self.__arquivo, mode="r")
@@ -42,14 +15,58 @@ class DAO:
             self._objetos.append(self.__classe.from_json(obj))
         arquivo.close()
     def __salvar(self):
-      self._objetos = []
-      try:
-            with open(self.__arquivo, mode="r", encoding="utf-8") as arquivo:
-                list_dic = json.load(arquivo)
+        self.__arquivo.parent.mkdir(parents=True, exist_ok=True)
 
-                for dic in list_dic:
-                    obj = self.__classe.from_json(dic)
-                    self._objetos.append(obj)
+        with self.__arquivo.open('w', encoding='utf-8') as f:
+            json.dump(
+                [obj.to_json() for obj in self._objetos],
+                f,
+                ensure_ascii=False,
+                indent=2
+            )
 
-      except FileNotFoundError:
-          self._objetos = []
+    def inserir(self, obj):
+        self.__abrir()
+
+        proximo = max(
+            (x.get_id() for x in self._objetos),
+            default=0
+        ) + 1
+
+        obj.set_id(proximo)
+        self._objetos.append(obj)
+        self.__salvar()
+
+        return obj
+
+    def listar(self):
+        self.__abrir()
+        return self._objetos
+
+    def listar_id(self, id):
+        return next(
+            (obj for obj in self.listar() 
+             if obj.get_id() == int(id)),
+            None
+        )
+
+    def atualizar(self, obj):
+        self.__abrir()
+
+        for i, atual in enumerate(self._objetos):
+            if atual.get_id() == obj.get_id():
+                self._objetos[i] = obj
+                self.__salvar()
+                return obj
+
+        raise ValueError('Registro não encontrado.')
+
+    def excluir(self, id):
+        self.__abrir()
+
+        self._objetos = [
+            obj for obj in self._objetos
+            if obj.get_id() != int(id)
+        ]
+
+        self.__salvar()

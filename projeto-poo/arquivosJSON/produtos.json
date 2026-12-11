@@ -1,0 +1,10 @@
+[
+  {
+    "id": 1,
+    "descricao": "refrigerante",
+    "preco": 11.0,
+    "estoque": 6,
+    "idCategoria": 1,
+    "imagem": "imagens/produto_1.png"
+  }
+]

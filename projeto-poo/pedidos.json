@@ -3,16 +3,20 @@
     "id": 1,
     "cliente_id": 3,
     "cliente_nome": "lid",
-    "data": "25/11/2026 00:16",
+    "data": "11/12/2026 01:56",
     "itens": [
       {
         "produto_id": 1,
-        "descricao": "arroz",
-        "preco": 10.404,
-        "quantidade": 1,
-        "subtotal": 10.404
+        "descricao": "refrigerante",
+        "preco": 11.0,
+        "quantidade": 4,
+        "subtotal": 44.0,
+        "imagem": ""
       }
     ],
-    "total": 10.404
+    "total": 44.0,
+    "status": "Pedido realizado",
+    "entregador_id": null,
+    "entregador_nome": null
   }
 ]

@@ -1,44 +1,59 @@
 class Produto:
-    def __init__(self, id, descricao, preco, estoque, idCategoria):
-        self.id = id
-        self.descricao = descricao
-        self.preco = preco
-        self.estoque = estoque
-        self.idCategoria = idCategoria
-        if not str(descricao).strip(): raise ValueError("A descrição do produto não pode ficar vazia.")
-        if float(preco) < 0: raise ValueError("O preço do produto não pode ser negativo.")
-        if int(estoque) < 0: raise ValueError("O estoque do produto não pode ser negativo.")
-        self.id, self.descricao = id, descricao.strip()
+    def __init__(self, id, descricao, preco, estoque, idCategoria, imagem=''):
+        if not str(descricao).strip():
+            raise ValueError('A descrição do produto não pode ficar vazia.')
+
+        if float(preco) < 0:
+            raise ValueError('O preço não pode ser negativo.')
+
+        if int(estoque) < 0:
+            raise ValueError('O estoque não pode ser negativo.')
+
+        self.id = int(id)
+        self.descricao = descricao.strip()
+        self.preco = float(preco)
+        self.estoque = int(estoque)
+        self.idCategoria = int(idCategoria)
+        self.imagem = imagem or ''
+
     def __str__(self):
-        return f"{self.id} - {self.descricao} - R$ {self.preco:.2f} - Estoque: {self.estoque} - Categoria: {self.idCategoria}"
-    def set_id(self, id):
-        self.id = id
+        return f'{self.id} - {self.descricao} - R$ {self.preco:.2f}'
+
+    def set_id(self, v):
+        self.id = int(v)
+
     def get_id(self):
         return self.id
-    def set_descricao(self, descricao):
-        self.descricao = descricao
-    def get_descricao(self):
-        return self.descricao
-    def set_estoque(self, estoque):
-        self.estoque = estoque
+
+    def get_preco(self):
+        return self.preco
+
+    def set_preco(self, v):
+        self.preco = float(v)
+
     def get_estoque(self):
         return self.estoque
-    def get_preco(self):
-        return self.preco           
-    def set_preco(self, preco):
-        self.preco = preco
-    def set_idCategoria(self, idCategoria):
-        self.idCategoria = idCategoria
-    def get_idCategoria(self):
-        return self.idCategoria
-    def to_json(self):  
-        dic = {}
-        dic["id"] = self.id
-        dic["descricao"] = self.descricao
-        dic["preco"] = self.preco
-        dic["estoque"] = self.estoque
-        dic["idCategoria"] = self.idCategoria
-        return dic
+
+    def set_estoque(self, v):
+        self.estoque = int(v)
+
+    def to_json(self):
+        return {
+            'id': self.id,
+            'descricao': self.descricao,
+            'preco': self.preco,
+            'estoque': self.estoque,
+            'idCategoria': self.idCategoria,
+            'imagem': self.imagem
+        }
+
     @staticmethod
-    def from_json(dic):
-        return Produto(dic["id"], dic["descricao"], dic["preco"], dic["estoque"], dic["idCategoria"])
+    def from_json(d):
+        return Produto(
+            d['id'],
+            d['descricao'],
+            d['preco'],
+            d['estoque'],
+            d['idCategoria'],
+            d.get('imagem', '')
+        )

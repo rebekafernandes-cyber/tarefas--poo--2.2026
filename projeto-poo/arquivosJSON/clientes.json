@@ -4,27 +4,31 @@
     "nome": "admin",
     "email": "admin",
     "fone": "fone",
-    "senha": "1234"
+    "senha": "1234",
+    "tipo": "cliente"
   },
   {
     "id": 2,
     "nome": "lidia",
     "email": "rebeka.fernandes@escolar.ifrn.edu.br",
     "fone": "0000000000",
-    "senha": "li12344"
+    "senha": "li12344",
+    "tipo": "cliente"
   },
   {
     "id": 3,
     "nome": "lid",
     "email": "lidiarebeca121@gmail.com",
     "fone": "00000000",
-    "senha": "1234"
+    "senha": "1234",
+    "tipo": "cliente"
   },
   {
     "id": 4,
-    "nome": "lidi",
-    "email": "al",
-    "fone": "999999999",
-    "senha": "1234567"
+    "nome": "li",
+    "email": "lidiarebeca12",
+    "fone": "11111111111",
+    "senha": "2345",
+    "tipo": "entregador"
   }
 ]

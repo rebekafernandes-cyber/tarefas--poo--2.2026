@@ -1,19 +1,31 @@
 import streamlit as st
 from service import Service
-import time
 
 class AbrirContaUI:
+
+    @staticmethod
     def main():
-        st.header("Abrir Conta no Sistema")
-        nome = st.text_input("Informe o nome")
-        email = st.text_input("Informe o e-mail")
-        fone = st.text_input("Informe o fone")
-        senha = st.text_input("Informe a senha", type="password")
-        if st.button("Inserir"):
+        st.header('Abrir conta')
+
+        tipo = st.radio(
+            'Tipo de conta',
+            ['Cliente', 'Entregador'],
+            horizontal=True
+        )
+        nome = st.text_input('Nome')
+        email = st.text_input('E-mail')
+        fone = st.text_input('Telefone')
+        senha = st.text_input('Senha', type='password')
+        if st.button('Criar conta'):
             try:
-                Service.cliente_inserir(nome, email, fone, senha)
-                st.success("Conta criada com sucesso")
-                time.sleep(2)
-                st.rerun()
-            except ValueError as erro:
-                st.error(str(erro))
+                if tipo == 'Entregador':
+                    Service.entregador_inserir(
+                        nome, email, fone, senha
+                    )
+                else:
+                    Service.cliente_inserir(
+                        nome, email, fone, senha
+                    )
+                st.success('Conta criada! Faça login para continuar.')
+            except ValueError as e:
+                st.error(str(e))
